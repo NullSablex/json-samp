@@ -74,7 +74,7 @@ impl Logger {
     }
 
     fn write_file(level: &str, message: &str) {
-        let timestamp = jiff::Zoned::now().strftime("%Y-%m-%d %H:%M:%S");
+        let timestamp = jiff::ZonedDateTime::now().strftime("%Y-%m-%d %H:%M:%S");
         let line = format!("[{}] [{}] {}\n", timestamp, level, message);
 
         let result = OpenOptions::new()
